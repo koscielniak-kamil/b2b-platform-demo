@@ -2,7 +2,4 @@
 
 namespace App\Domains\Orders\DTOs;
 
-class OrderData
-{
-
-}
+class OrderData {}

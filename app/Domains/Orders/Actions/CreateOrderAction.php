@@ -6,8 +6,5 @@ use App\Domains\Orders\Contracts\RepositoryInterface;
 
 class CreateOrderAction
 {
-    public function execute(RepositoryInterface $repository): void
-    {
-
-    }
+    public function execute(RepositoryInterface $repository): void {}
 }

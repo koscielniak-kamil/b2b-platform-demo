@@ -18,9 +18,10 @@ class OrderController extends Controller
         } catch (ModelNotFoundException $e) {
             return response()->json(['message' => 'Product not found'], 404);
         } catch (\DomainException $e) {
+            Log::error($e); // todo remove
             return response()->json(['message' => $e->getMessage()], 400);
         } catch (\Throwable $e) {
-            Log::error($e->getMessage());
+            Log::error($e);
             return response()->json(['message' => 'Something went wrong'], 500);
         }
 

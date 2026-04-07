@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\CreateOrder;
 
+use App\Models\User;
+use App\Models\UserContact;
+
 trait TestTrait
 {
     public static function invalidEntryData(): \Generator
@@ -74,6 +77,11 @@ trait TestTrait
             ],
             'expected' => 'items.0.productId',
         ];
+    }
+
+    private function createUserWithContactData(): User
+    {
+        return User::factory()->has(UserContact::factory()->default()->count(1), 'contacts')->create();
     }
 
 }

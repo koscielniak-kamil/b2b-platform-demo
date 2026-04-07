@@ -10,7 +10,7 @@ class Product extends Model
 {
     public function hasStock(int $quantity): void
     {
-        if ($this->quantity < $quantity) {
+        if ($this->stock < $quantity) {
             throw new \DomainException('Product does not have enough stock');
         }
     }

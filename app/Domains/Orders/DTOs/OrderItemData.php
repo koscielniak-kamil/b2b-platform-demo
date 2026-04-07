@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domains\Orders\DTOs;
 
-class OrderItem
+class OrderItemData
 {
     public function __construct(
         public readonly int $productId,
@@ -12,7 +12,7 @@ class OrderItem
     ) {}
 
     /**
-     * @return array<int, OrderItem>
+     * @return array<int, OrderItemData>
      */
     public static function fromArray(array $data): array
     {
@@ -20,7 +20,7 @@ class OrderItem
 
         foreach ($data as $value) {
             $array[] = new self(
-                productId: $value['product_id'],
+                productId: $value['productId'],
                 quantity: $value['quantity'],
             );
         }

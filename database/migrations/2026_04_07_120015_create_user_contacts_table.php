@@ -25,6 +25,7 @@ return new class extends Migration {
             $table->string('city');
             $table->string('postal_code');
             $table->string('country_code', 2)->default('PL');
+            $table->boolean('default')->default(false);
             $table->timestamps();
         });
     }

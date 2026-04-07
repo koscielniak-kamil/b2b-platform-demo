@@ -6,7 +6,9 @@ namespace App\Domains\Orders\Actions;
 
 use App\Domains\Orders\Contracts\RepositoryInterface;
 use App\Domains\Orders\DTOs\OrderData;
+use App\Domains\Orders\DTOs\OrderItem;
 use App\Domains\Orders\Events\OrderCreated;
+use App\Domains\Products\Models\Product;
 
 class CreateOrderAction
 {
@@ -14,10 +16,21 @@ class CreateOrderAction
         private readonly RepositoryInterface $repository,
     ) {}
 
+    /**
+     * @throws \Throwable
+     */
     public function execute(OrderData $orderData): void
     {
-        $order = $this->repository->create($orderData);
+        \DB::transaction(function () use ($orderData) {
+            $order = $this->repository->create($orderData);
 
-        OrderCreated::dispatch($order)->afterCommit();
+            /** @var OrderItem $item */
+            foreach ($orderData->items as $item) {
+                $product = Product::query()->lockForUpdate()->findOrFail($item->productId);
+                $product->hasStock($item->quantity);
+            }
+
+            OrderCreated::dispatch($order)->afterCommit();
+        });
     }
 }

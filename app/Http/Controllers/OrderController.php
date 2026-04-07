@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Domains\Orders\Actions\CreateOrderAction;
 use App\Http\Requests\CreateOrder;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
 
 class OrderController extends Controller
@@ -14,6 +15,10 @@ class OrderController extends Controller
     {
         try {
             $createOrderAction->execute($request->getOrderData());
+        } catch (ModelNotFoundException $e) {
+            return response()->json(['message' => 'Product not found'], 404);
+        } catch (\DomainException $e) {
+            return response()->json(['message' => $e->getMessage()], 400);
         } catch (\Throwable $e) {
             Log::error($e->getMessage());
             return response()->json(['message' => 'Something went wrong'], 500);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Domains\Orders\DTOs\OrderData;
+use App\Domains\Orders\DTOs\OrderItem;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -30,6 +31,9 @@ class CreateOrder extends FormRequest
 
     public function getOrderData(): OrderData
     {
-        return new OrderData();
+        return new OrderData(
+            notes: $this->input('notes'),
+            items: OrderItem::fromArray($this->array('items')),
+        );
     }
 }

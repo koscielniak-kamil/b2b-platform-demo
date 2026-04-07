@@ -4,6 +4,7 @@ namespace App\Domains\Orders\Actions;
 
 use App\Domains\Orders\Contracts\RepositoryInterface;
 use App\Domains\Orders\DTOs\OrderData;
+use App\Domains\Orders\Events\OrderCreated;
 
 class CreateOrderAction
 {
@@ -14,6 +15,7 @@ class CreateOrderAction
     public function execute(OrderData $orderData): void
     {
         $order = $this->repository->create($orderData);
-        // todo dispatch event
+
+        OrderCreated::dispatch($order)->afterCommit();
     }
 }

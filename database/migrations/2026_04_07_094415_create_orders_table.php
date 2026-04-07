@@ -15,12 +15,15 @@ return new class extends Migration {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
-            $table->string('customer_email');
             $table->string('order_number')->unique();
             $table->string('status')->default('pending');
             $table->integer('total_net');
             $table->integer('total_gross');
             $table->text('notes')->nullable();
+            $table->string('customer_name');
+            $table->string('customer_email');
+            $table->string('customer_phone')->nullable();
+            $table->string('customer_address');
             $table->timestamps();
         });
     }

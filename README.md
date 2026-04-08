@@ -1,6 +1,17 @@
-## Wymagania do uruchomienia
+## Architektura i Decyzje Projektowe
 
-- PHP 8.3+
+- **Domain-Driven Design (Lite)**: Aplikacja została podzielona na domeny `Orders`, `Products`, `Users` aby odseparować logikę biznesową od architektury.
+- **Pragmatyczne podejście**: Zdecydowałem się na modele Eloquenta wewnątrz domen, aby w pełni wykorzystać możliwości frameworka przy jednoczesnym zachowaniu czystości biznesowej.
+- **DTOs & Value objects & Enums**: Wykorzystanie obiektów wartości i enumeracji do reprezentowania stałych i złożonych typów danych, co poprawia czytelność i utrzymanie kodu.
+- **Action Classes**: Logika procesów jest zawarta w pojedynczych klasach, co ułatwi odnajdywanie się w kodzie oraz jego testowanie.
+
+## Co można dodać/ulepszyć w przyszłości
+- Dopisanie testów jednostkowych
+- Obsługa powiadomień emailowych dla klientów i adminów sklepu
+- Zaimplementowanie systemu ról i uprawnień dla klientów oraz adminów sklepu
+- Wprowadzenie event sourcingu w celu zachowania historii zmian w systemie dla np produktów i zamówień
+
+## Wymagania
 - Composer
 
 ## Uruchomienie aplikacji

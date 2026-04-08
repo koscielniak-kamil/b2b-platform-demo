@@ -9,7 +9,8 @@ use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 
 class SendOrderConfirmation implements ShouldQueueAfterCommit
 {
-    public function handle(OrderCreated $event): void {
+    public function handle(OrderCreated $event): void
+    {
         // todo send email notification
     }
 }
